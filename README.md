@@ -22,7 +22,7 @@ Skrypt: brent.py \- właściwa analiza (pandas, matplotlib). Okres analizy: 02.0
 | \# | Hipoteza | Wynik |
 | :---- | :---- | :---- |
 | 1 | Dzienne zmiany Brent mają większy związek (większą wartość bezwzględną korelacji) z USD/PLN niż z EUR/PLN, bo ropa jest wyceniana w dolarach i zależy od sytuacji na świecie, a nie tylko w Europie. | Kierunek jest zgodny z hipotezą (0,148 vs 0,133), ale różnica jest bardzo mała. |
-| 2 | Gdy zmienność jest niska, korelacja krocząca zmienia się w wąskim przedziale, a gdy jest wysoka, znacząco się waha. | Korelacja jest niestabilna (od \-0,16 do 0,59), ale w dużej części to szum statystyczny i pojedyncze skrajne dni. Zależność od poziomu zmienności nie była testowana w tej analizie. . |
+| 2 | Gdy zmienność jest niska, korelacja krocząca zmienia się w wąskim przedziale, a gdy jest wysoka, znacząco się waha. | Korelacja jest niestabilna (od \-0,16 do 0,59), ale w dużej części to szum statystyczny i pojedyncze skrajne dni. Zależność od poziomu zmienności nie była testowana w tej analizie. |
 | 3 | W dni posiedzeń RPP średnia wartość bezwzględna zmiany EUR/PLN i USD/PLN jest większa niż w pozostałe dni, bo informacje z posiedzenia mogą być niespodzianką dla rynku. | Nie potwierdzona (patrz sekcja o RPP). |
 
 &nbsp;
