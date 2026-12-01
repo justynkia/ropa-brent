@@ -57,7 +57,7 @@ EUR/PLN:
 - Braków nie wypełniałam, tylko usunęłam te wiersze po sprawdzeniu przyczyny. Po czyszczeniu brak braków w każdej kolumnie.  
 - Dodane kolumny: brent\_PLN (Brent × USD/PLN), brent\_EUR, dzienne zmiany procentowe (pct\_change).
 
-**Brent w złotych \- przykład (10.11):** 91,49 USD/bbl × 3,94 \= 360,47 zł za baryłkę. Ropa może tanieć w dolarach i kosztować w złotych tyle samo, jeśli dolar drożeje (przykładowo: 87,92 USD × 4,10 \= 360,47 zł).
+**Brent w złotych \- przykład (10.11):** 90,16 USD/bbl × 3,9099 \= 352,52 zł za baryłkę. Ropa może tanieć w dolarach i kosztować w złotych tyle samo, jeśli dolar drożeje (przykładowo: 85,98 USD × 4,10 = 352,52 zł)).
 
 &nbsp;
 
@@ -156,9 +156,9 @@ Ruchy USD/PLN w dniu posiedzenia były podobne do zwykłych w ujęciu średniej 
 
 ## Wnioski z części 1
 
-- Dzień po dniu Brent i kursy walut są powiązane słabo, a siła tego związku zmienia się w czasie i zależy od pojedynczych dużych dni.  
+- Dzień po dniu Brent i kursy są powiązane słabo (ok. 0,15), ale część tej słabości wynika z różnych godzin notowań. Na zmianach tygodniowych korelacja wynosi ok. 0,4.
 - W 2026 r. ruchy złotego wydają się bardziej związane z wydarzeniami globalnymi niż z decyzjami RPP.  
-- Słaby związek dzień po dniu pozwala w modelu Excela w przybliżeniu traktować cenę ropy i kurs USD/PLN jako osobne zmienne.
+- Ropa i kurs USD/PLN nie są niezależne. W scenariuszach Excela wysoki Brent warto łączyć ze słabszym złotym, tak jak w październiku 2026.
 
 ## Ograniczenia części 1
 
