@@ -87,22 +87,20 @@ EUR/PLN:
 - Największe ruchy dzienne Brent: \+18,02% w dniu 02.10.2026 i \-15,43% w dniu 17.04.2026.  
 - Korelacja nie dowodzi zależności przyczynowej. Wynik dotyczy okresu 02.01.2026 \- 10.11.2026.
 
-![Brent, EUR/PLN i USD/PLN – serie przeskalowane do 100](data/wykres_porownawczy.png)Wykres porównawczy:
-
-![Korelacja krocząca zmian dziennych Brent vs kursy walut](data/korelacja_kroczaca.png)\[data/wykres\_porownawczy.png\]
+### Wykres porównawczy:
+![Brent, EUR/PLN i USD/PLN – serie przeskalowane do 100](data/wykres_porownawczy.png) 
 
 *Opis: Wszystkie serie przeskalowano tak, by 1 stycznia \= 100\. Brent zmieniał się bardzo mocno: w kwietniu osiągnął ok. 220 (ponad dwukrotnie więcej niż na starcie), w czerwcu spadł do ok. 110, w październiku wrócił do ok. 210-220, a pod koniec okresu spadł do ok. 145\. Kursy walut zmieniały się znacznie mniej (USD/PLN w przedziale ok. 97-111, EUR/PLN ok. 100-105). Na wykresie widać też wspólny trend wzrostowy złotowych kursów w drugiej połowie roku, dlatego do analizy używam zmian dziennych, a nie poziomów.*
 
-![Dzienne zmiany procentowe](data/wykres_zmian_dziennych.png)Wykres zmian dziennych:
+### Wykres zmian dziennych:
+![Dzienne zmiany procentowe](data/wykres_zmian_dziennych.png)
 
-![Korelacja krocząca zmian dziennych Brent vs kursy walut](data/korelacja_kroczaca.png)\[data/wykres\_zmian\_dziennych.png\]
 
 *Opis: Brent zmienia się zwykle w granicach kilku procent dziennie, z pojedynczymi skrajnymi dniami (+18% w październiku, \-15% w kwietniu). Kursy walut ruszają się o rząd wielkości mniej (EUR/PLN zwykle poniżej ±0,5%, USD/PLN poniżej ±1%). Największe skoki kursów przypadają na początek marca, czyli ten sam moment, w którym mocno wzrósł Brent.*
 
-Wykres rozrzutu \- zmiany dzienne Brent vs kursy:
+### Wykres rozrzutu - zmiany dzienne Brent vs kursy:
 
-![Korelacja krocząca zmian dziennych Brent vs kursy walut](data/korelacja_kroczaca.png)\[data/scatter\_zmian.png\]
-
+![Korelacja krocząca zmian dziennych Brent vs kursy walut](data/scatter\_zmian.png)
 *Opis: Punkty tworzą chmurę wokół zera bez wyraźnej linii trendu, co odpowiada słabej korelacji (0,148 dla USD/PLN i 0,133 dla EUR/PLN). Kilka skrajnych punktów, np. 03.03 (USD/PLN ok. \+2,1% przy Brent \+7,8%), ma duży wpływ na wynik. Wzór jest podobny dla obu walut.*
 
 ### Korelacja krocząca (30 notowań)
@@ -127,9 +125,12 @@ Wykres rozrzutu \- zmiany dzienne Brent vs kursy:
 
 **Interpretacja okien wokół szoków**
 
-- **Marzec:** skok korelacji zaczyna się 02.03 i 03.03, czyli na pierwszych sesjach po ataku z 28.02. Brent rósł wtedy o 8,3% i 7,8%, a USD/PLN o 0,7% i 2,1%. Ropa i dolar reagowały na ten sam szok w tym samym kierunku, więc korelacja rośnie.&nbsp;  
-- **Maj:** 05.05 i 06.05 Brent spadł o 7,8% i 9,4%, a USD/PLN o 0,2% i 1,1%. Ruchy były zgodne, więc korelacja wzrosła z 0,14 (05.05) do 0,59 (12.05), głównie dzięki nowym dniom wchodzącym do okna. Dodatkowo 08.05 z okna wypadł 23.03 (Brent \-12,4%, USD/PLN \+0,7%, ruchy przeciwne), co podniosło korelację z 0,33 do 0,48. Po usunięciu trzech największych dni z okna (17.04, 23.03, 08.04) skok w dniu 06.05 jest nawet większy (0,13 → 0,40), więc wychodzenie dużych dni z okna nie tłumaczy początku wzrostu.&nbsp;  
-- **Lipiec:** 13.07 Brent wzrósł o 9,8%, a USD/PLN spadł o 0,47% (EUR/PLN o 0,42%). Duży ruch ropy w przeciwną stronę niż kurs obniża korelację. Dodatkowo 10.07 kurs ruszył się bez udziału ropy (USD/PLN \+0,88%), więc przyczyn spadku korelacji w tym okresie trzeba szukać w dniach ok. 09-13.07.&nbsp;  
+- **Marzec:** skok korelacji zaczyna się 02.03 i 03.03, czyli na pierwszych sesjach po ataku z 28.02. Brent rósł wtedy o 8,3% i 7,8%, a USD/PLN o 0,7% i 2,1%. Ropa i dolar reagowały na ten sam szok w tym samym kierunku, więc korelacja rośnie.&nbsp;
+  
+- **Maj:** 05.05 i 06.05 Brent spadł o 7,8% i 9,4%, a USD/PLN o 0,2% i 1,1%. Ruchy były zgodne, więc korelacja wzrosła z 0,14 (05.05) do 0,59 (12.05), głównie dzięki nowym dniom wchodzącym do okna. Dodatkowo 08.05 z okna wypadł 23.03 (Brent \-12,4%, USD/PLN \+0,7%, ruchy przeciwne), co podniosło korelację z 0,33 do 0,48. Po usunięciu trzech największych dni z okna (17.04, 23.03, 08.04) skok w dniu 06.05 jest nawet większy (0,13 → 0,40), więc wychodzenie dużych dni z okna nie tłumaczy początku wzrostu.&nbsp;
+  
+- **Lipiec:** 13.07 Brent wzrósł o 9,8%, a USD/PLN spadł o 0,47% (EUR/PLN o 0,42%). Duży ruch ropy w przeciwną stronę niż kurs obniża korelację. Dodatkowo 10.07 kurs ruszył się bez udziału ropy (USD/PLN \+0,88%), więc przyczyn spadku korelacji w tym okresie trzeba szukać w dniach ok. 09-13.07.&nbsp;
+  
 - **Październik:** 02.10 Brent wzrósł o 18,02%, a USD/PLN tylko o 0,31%, więc złoty niemal nie zareagował i korelacja zostaje przy zerze. 05.10 Brent spadł o 7,38% przy USD/PLN \+0,60%.&nbsp;
 
 **Wniosek końcowy \- korelacja krocząca**
@@ -238,9 +239,10 @@ Brent bazowy w zł/l (10.11.2026): 91,49 × 3,91 ÷ 159 \= 2,2498 zł/l.
 | Marża stacji | 0,359 | nie (założona jako stała) |
 | VAT 8% | 0,572 | odliczany przez firmę |
 
-## \[data/e\_petrol\_on\_skladowe.jpg\]
+### Składniki ceny detalicznej na podstawie danych oraz wykresu. 
+![Wykres składowych ceny detalicznej](data/e_petrol_on_skladowe.png)
 
-Składniki ceny detalicznej na podstawie danych oraz wykresu. Źródło: [https\://www\.e-petrol.pl/notowania/pomocne-informacje/podzial-skladnikow-cen-paliw](https://www.e-petrol.pl/notowania/pomocne-informacje/podzial-skladnikow-cen-paliw)
+Źródło: [https\://www\.e-petrol.pl/notowania/pomocne-informacje/podzial-skladnikow-cen-paliw](https://www.e-petrol.pl/notowania/pomocne-informacje/podzial-skladnikow-cen-paliw)
 
 &nbsp;
 
@@ -250,7 +252,6 @@ Składniki ceny detalicznej na podstawie danych oraz wykresu. Źródło: [https\
 
 | Arkusz | Co zawiera |
 | :---- | :---- |
-| `Opis` | cel, logika, ograniczenia, legenda kolorów |
 | `Założenia` | wszystkie dane wejściowe (żółte pola), struktura ceny diesla, źródła |
 | `Dane_rynkowe` | średnie miesięczne Brent i USD/PLN z 2026 r. (kontekst do scenariuszy) |
 | `Budżet` | koszt paliwa w 12 miesiącach, test kontrolny |
