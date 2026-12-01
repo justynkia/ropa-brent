@@ -17,6 +17,8 @@ Skrypt: kursy\_dane.py \- sprawdzenie danych.
 
 Skrypt: brent.py \- właściwa analiza (pandas, matplotlib). Okres analizy: 02.01.2026 \- 10.11.2026.
 
+Uruchomienie: pip install -r requirements.txt; najpierw kursy_dane.py (tworzy data/kursy_clean.csv), potem brent.py.
+
 ## Hipotezy
 
 | \# | Hipoteza | Wynik |
@@ -57,7 +59,7 @@ EUR/PLN:
 - Braków nie wypełniałam, tylko usunęłam te wiersze po sprawdzeniu przyczyny. Po czyszczeniu brak braków w każdej kolumnie.  
 - Dodane kolumny: brent\_PLN (Brent × USD/PLN), brent\_EUR, dzienne zmiany procentowe (pct\_change).
 
-**Brent w złotych \- przykład (10.11):** 90,16 USD/bbl × 3,9099 \= 352,52 zł za baryłkę. Ropa może tanieć w dolarach i kosztować w złotych tyle samo, jeśli dolar drożeje (przykładowo: 85,98 USD × 4,10 = 352,52 zł)).
+**Brent w złotych \- przykład (10.11):** 90,16 USD/bbl × 3,9099 \= 352,52 zł za baryłkę. Ropa może tanieć w dolarach i kosztować w złotych tyle samo, jeśli dolar drożeje (przykładowo: 85,98 USD × 4,10 = 352,52 zł).
 
 &nbsp;
 
@@ -100,7 +102,7 @@ EUR/PLN:
 
 ### Wykres rozrzutu - zmiany dzienne Brent vs kursy:
 
-![Korelacja krocząca zmian dziennych Brent vs kursy walut](data/scatter\_zmian.png)
+![Zmiany dzienne Brent vs kursy walut](data/scatter\_zmian.png)
 *Opis: Punkty tworzą chmurę wokół zera bez wyraźnej linii trendu, co odpowiada słabej korelacji (0,148 dla USD/PLN i 0,133 dla EUR/PLN). Kilka skrajnych punktów, np. 03.03 (USD/PLN ok. \+2,1% przy Brent \+7,8%), ma duży wpływ na wynik. Wzór jest podobny dla obu walut.*
 
 ### Korelacja krocząca (30 notowań)
@@ -116,9 +118,9 @@ EUR/PLN:
 | 02-03.03 | Pierwsze sesje po ataku USA i Izraela na Iran (28.02) | \+8,3% i \+7,8% | \+0,7% i \+2,1% |
 | 08.04 | Zawieszenie broni USA-Iran | \-11,65% | \-1,08% |
 | 17.04 | Iran: Ormuz otwarty | \-15,43% | \-0,20% |
-| 05-06.05 | Deeskalacja konfliktu USA-Iran zmniejszyła ryzyko blokady Ormuzu \- obniżona premia za ryzyko w cenie Brent i osłanienie dolara. Utrzymanie stóp NBP (3,75%) dodatkowo wspierało złotego.&nbsp; | \-7,8% i \-9,4% | \-0,2% i \-1,1% |
+| 05-06.05 | Deeskalacja konfliktu USA-Iran zmniejszyła ryzyko blokady Ormuzu \- obniżona premia za ryzyko w cenie Brent i osłabienie dolara. Utrzymanie stóp NBP (3,75%) dodatkowo wspierało złotego.&nbsp; | \-7,8% i \-9,4% | \-0,2% i \-1,1% |
 | 13.07 | Doniesienia o wznowieniu starć USA-Iran (eskalacja od 08.07) | \+9,8% | \-0,47% (EUR/PLN \-0,42%) |
-| 02.10 | 02.10 \- Skok Brent na rynku fizycznym (Dated Brent \+18,02%), podczas gdy kontrakty futures taniały po doniesieniach o możliwym uwolnieniu rezerw przez Europę pod presją Waszyngtonu. | \+18,02% | \+0,31% |
+| 02.10 | Skok Brent na rynku fizycznym (Dated Brent \+18,02%), podczas gdy kontrakty futures taniały po doniesieniach o możliwym uwolnieniu rezerw przez Europę pod presją Waszyngtonu. | \+18,02% | \+0,31% |
 | 05.10 | Poniedziałek po weekendzie (3-4.10) \- brak eskalacji w weekend; spadek paniki podażowej i realizacja zysków po piątkowym rajdzie; korekta notowań. | \-7,38% | \+0,60% |
 
 &nbsp;
@@ -156,7 +158,7 @@ Ruchy USD/PLN w dniu posiedzenia były podobne do zwykłych w ujęciu średniej 
 
 ## Wnioski z części 1
 
-- Dzień po dniu Brent i kursy są powiązane słabo (ok. 0,15), ale część tej słabości wynika z różnych godzin notowań. Na zmianach tygodniowych korelacja wynosi ok. 0,4.
+- Dzień po dniu Brent i kursy są powiązane słabo (ok. 0,15).
 - W 2026 r. ruchy złotego wydają się bardziej związane z wydarzeniami globalnymi niż z decyzjami RPP.  
 - Ropa i kurs USD/PLN nie są niezależne. W scenariuszach Excela wysoki Brent warto łączyć ze słabszym złotym, tak jak w październiku 2026.
 
@@ -183,21 +185,17 @@ Model w Excelu, który pokazuje, **jak roczny koszt paliwa firmy transportowej z
 **Plik:** model\_kosztu\_paliwa.xlsx
 
 ## Główny wniosek
+Przy założeniach modelu roczny koszt paliwa wynosi ok. 11,3 mln zł. Wykres tornado pokazuje, że:
 
-Przy założeniach modelu roczny koszt paliwa wynosi **ok. 11,3 mln zł**. Wykres tornado pokazuje, że:
+Zmienna (jedna naraz)	Zmiana kosztu rocznego
+Przebieg miesięczny ±20% (8-12 tys. km)	ok. ±2,26 mln zł
+Zużycie paliwa ±10%	ok. ±1,13 mln zł
+Cena ropy Brent: zakres średnich miesięcznych z 2026 r. (ok. −26% … +37%)	od ok. −0,91 do +1,32 mln zł
+Kurs USD/PLN: zakres średnich miesięcznych z 2026 r. (ok. −9% … 0%)	od ok. −0,31 do +0,01 mln zł
 
-| Zmienna (jedna naraz) | Zmiana kosztu rocznego |
-| :---- | :---- |
-| Przebieg miesięczny ±20% (8-12 tys. km) | ok. ±2,26 mln zł |
-| Zużycie paliwa ±10% | ok. ±1,13 mln zł |
-| Cena ropy Brent ±10% | ok. ±0,36 mln zł |
-| Kurs USD/PLN ±5% | ok. ±0,18 mln zł |
+Największy wpływ na koszt ma skala floty: przebieg (±2,26 mln zł). Wahania Brenta z 2026 r. dają rozstęp (ok. 2,2 mln zł) zbliżony do zmiany zużycia o ±10%, a kurs USD/PLN ma najmniejszy wpływ. Wniosek dotyczy modelu ze stałą marżą rafineryjną i pass-through = 1 (patrz Ograniczenia): gdyby marża rosła razem z ropą, wpływ Brenta byłby większy.
 
-&nbsp;
-
-**Największą niepewnością w budżecie jest skala floty (przebieg i zużycie), a nie ropa.** Nawet przy skrajnych miesięcznych średnich Brent z 2026 r. (od ok. \-27% do \+35% względem notowania bazowego) wpływ ropy to ok. \-1,0 do \+1,2 mln zł, czyli wciąż mniej niż przy zmianie przebiegu o 20%.
-
-Dwa scenariusze oparte na danych rynkowych z 2026 r.: **ropa w górę 12,59 mln zł (+11%)** i **ropa w dół 10,15 mln zł (-10%)**.
+Dwa scenariusze oparte na danych rynkowych z 2026 r.: ropa w górę 12,64 mln zł (+11,6%) i ropa w dół 10,20 mln zł (−9,9%).
 
 ## Założenia firmy transportowej
 
@@ -207,7 +205,7 @@ Dwa scenariusze oparte na danych rynkowych z 2026 r.: **ropa w górę 12,59 mln 
 | Przebieg miesięczny na pojazd | 10 000 km | uśrednione wypowiedzi kierowców (zwykle 8-12 tys. km, zależnie od tras lokalnych i międzynarodowych); założenie |
 | Zużycie paliwa | 33 l/100 km | logifie.com (zużycie ciągników siodłowych w Europie) |
 | Cena bazowa diesla | 7,72 zł/l brutto | stan na 10.11.2026, czyli koniec okresu danych |
-| Brent bazowy | 91,49 USD/bbl | z analizy (10.11.2026) |
+| Brent bazowy | 90,16 USD/bbl | z analizy (10.11.2026) |
 | USD/PLN bazowy | 3,91 | z analizy (10.11.2026) |
 | Litry na baryłkę | 159 |  |
 
@@ -221,7 +219,7 @@ Cena netto w mies. t = cena bazowa netto + pass-through × (Brent zł/l w mies. 
 Koszt                = litry × cena netto
 ```
 
-Brent bazowy w zł/l (10.11.2026): 91,49 × 3,91 ÷ 159 \= 2,2498 zł/l.
+Brent bazowy w zł/l (10.11.2026): 90,16 × 3,9099 ÷ 159 = 2,2171 zł/l.
 
 - Cena bazowa netto \= średnia cena detaliczna diesla z 10.11.2026 (7,72 zł/l brutto) ÷ 1,08 \= ok. 7,148 zł/l. Firma odlicza VAT, więc budżet liczy ceny netto.  
 - Koszt roczny \= 12 × litry miesięczne × (cena bazowa netto \+ pass-through × (Brent zł/l w scenariuszu \- Brent zł/l bazowy)).  
@@ -246,13 +244,12 @@ Brent bazowy w zł/l (10.11.2026): 91,49 × 3,91 ÷ 159 \= 2,2498 zł/l.
 
 &nbsp;
 
-## 
 
 ## Arkusze
 
 | Arkusz | Co zawiera |
 | :---- | :---- |
-| `Założenia` | wszystkie dane wejściowe (żółte pola), struktura ceny diesla, źródła |
+| `Założenia` | wszystkie dane wejściowe, struktura ceny diesla, źródła |
 | `Dane_rynkowe` | średnie miesięczne Brent i USD/PLN z 2026 r. (kontekst do scenariuszy) |
 | `Budżet` | koszt paliwa w 12 miesiącach, test kontrolny |
 | `Scenariusze` | scenariusz bazowy, ropa w górę, ropa w dół (lista rozwijana steruje Budżetem) |
@@ -267,15 +264,15 @@ Brent bazowy w zł/l (10.11.2026): 91,49 × 3,91 ÷ 159 \= 2,2498 zł/l.
 
 - Założenia\!B30: suma składników ceny \= cena detaliczna brutto.  
 - Budżet\!C12: w scenariuszu bazowym cena w modelu \= cena bazowa.  
-- Scenariusze\!B11: koszt w Budżecie \= koszt wybranego scenariusza.  
+- Scenariusze\!B13: koszt w Budżecie \= koszt wybranego scenariusza.  
 - Tornado\!B4: koszt bazowy w Tornado \= koszt roczny w Budżecie (scenariusz bazowy).
 
 ## Ograniczenia
 
 - Przebieg (8-12 tys. km) pochodzi z wypowiedzi kierowców w internecie \- nie da się go dokładnie zweryfikować,  dlatego jest przyjęty w modelu jako założenie.  
-- Pominięty crack spread: Brent to ok. 42% ceny hurtowej bez podatków, a reszta zależy od marży rafineryjnej, której model nie zmienia.  
+- Pominięty crack spread: Brent to ok. ok. 41% (2,22 z 5,375 zł/l) ceny hurtowej bez podatków, a reszta zależy od marży rafineryjnej, której model nie zmienia.  
 - Marża stacji jest wyliczona jako reszta i stała w zł/l. Pass-through jest stały i bez opóźnień.  
-- Stawki akcyzy i opłaty paliwowej oraz VAT 8% obowiązują od 3.10.2026 (wg Interii do końca 2026). Budżet obejmuje 12 miesięcy, więc w 2027 cena netto może wzrosnąć, jeśli stawki wrócą do wyższego poziomu \- model tego nie uwzględnia.  
+- Obniżona akcyza na diesel (880 zamiast 1160 zł/1000 l) i VAT 8% obowiązują od 3.10.2026 do końca 2026 r. (wg Interii). Budżet obejmuje 12 miesięcy, więc po powrocie akcyzy do poprzedniego poziomu cena netto wzrosłaby o ok. 0,28 zł/l, czyli o ok. 0,44 mln zł rocznie (+3,9%). Model tego nie uwzględnia.
 - Brak sezonowości: zużycie paliwa jest uznane jako stałe w ciągu roku.  
 - Cena bazowa to średnia ze stacji. Flota może kupować taniej (rabaty, karty paliwowe), więc koszt może być lekko zawyżony.  
 - Dane z listopada 2026 w `Dane_rynkowe` są niepełne (7 notowań). Dane od 02.01.2026 do 10.11.2026.
